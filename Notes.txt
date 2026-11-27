@@ -1,0 +1,100 @@
+RESTED LEDGER LDB - 1.0.3
+
+Select "Rested Ledger" in Bazooka's plugins if it is not already on a bar.
+The broker shows your character's rested XP as a percentage of one level,
+plus whether the game reports that character resting.
+
+Hover: account roster, current character first; other characters sorted by
+estimated rested fullness. Hover a row for realm, faction, last location,
+last seen/logout time, actual last measured XP, bubbles and Well Rested rank.
+Left-click: pin or close the report. Escape closes a pinned report.
+Right-click: switch sorting between most rested and name.
+Shift-click: show or hide max-level characters.
+
+Commands:
+  /rledger                     Open or close a pinned report
+  /rledger mode current        Broker shows current character (default)
+  /rledger mode account        Broker shows estimated full / measured alts
+  /rledger sort full           Sort other characters by fullness (default)
+  /rledger sort name           Sort other characters by name
+  /rledger max                 Toggle max-level visibility
+  /rledger rank 0-5            Override this character's Well Rested rank
+  /rledger rank auto           Retry automatic Legacy trait detection
+  /rledger refresh             Refresh the current character's actual data
+
+HOW DATA IS RECORDED
+Only the logged-in character's XP and resting state can be measured.
+Log into each character once with this addon enabled, then log out normally
+to record the balance and inn/city vs world status. Names previously recorded
+by Broker Everything can appear sooner, but they say "Log in to record"
+until Rested Ledger has an actual reading. Imported names are not XP data.
+
+The current character always uses actual GetXPExhaustion readings. Nil is
+treated as zero. Missing/restricted/failing APIs preserve the last successful
+sample, with a cached-reading indicator while online. They never erase it.
+Snapshots update on XP, rest, level and zone changes and every 30 seconds.
+An explicit logout timestamp is required before offline gains are estimated.
+Reload counts as logout followed by a fresh live reading.
+
+OFFLINE ESTIMATES
+~ marks an estimate. Pool fullness and time-to-full use an estimated cap,
+including for the current character. A level percentage is not a percentage
+of that cap: 150% of a level is the base full pool, or 30 XP bubbles.
+
+The default model is 5% of one level per 8 hours in an inn/city, 4 times slower
+outside; cap 150%; Well Rested increases both rate and cap 4% per rank.
+These are estimates rather than server-reported future balances. In
+particular, the Forever world rate and cap scaling remain assumptions.
+The documented model comes from the RestedAlts author's description:
+https://www.curseforge.com/wow/addons/restedalts
+Blizzard confirms that Well Rested affects both accrual and cap:
+https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap
+
+The addon attempts a read-only scan of Generic trait configurations for
+Well Rested. It does not open or change talent trees, and skips staged trait
+changes. If rank cannot be read, details say "Unknown; estimate assumes 0/5".
+Set the rank manually with /rledger rank if necessary. Automatic name matching
+uses the English talent name. The estimation model may need updating if
+Blizzard changes rest rules or if other character bonuses affect accrual.
+It assumes other characters remain logged out; play on another installation,
+temporary camp/tent effects and unknown modifiers cannot be predicted.
+An actual login reading replaces the estimate; estimates never overwrite
+the last measured balance or accumulate repeatedly into saved data.
+
+COMPATIBILITY AND STORAGE
+For WoW Forever, interface 16001. Bundled LibStub, CallbackHandler,
+LibDataBroker and LibQTip make it independent of Broker Everything.
+Broker Everything is an optional name import, not a dependency.
+Account data: WTF/Account/<account>/SavedVariables/ForeverRested_LDB.lua
+Saved variable: ForeverRestedDB
+No minimap button, extra permanent bars, chat nagging, or external services.
+No changes to EUI, swing timers, existing brokers or Bazooka placement.
+
+VALIDATION
+Lua 5.1 parsing for every TOC-listed file and 110 behavior checks passed in
+Fengari. Tests cover offline accrual/caps, nil and restricted data, clock
+changes, login/logout events, level-ups, renames, perk previews, ordering,
+and tooltip/pin/slash interactions. Tests execute LibQTip's actual
+UpdateScrolling method with frame mocks, including missing coordinates
+and delayed layout. Other UI interactions use contract mocks, not WoW.
+An in-game appearance and Legacy-detection check is still needed.
+
+1.0.1 fixes the initial-hover scrolling error: anchor and show the tooltip
+before measuring screen coordinates; defer scrolling if layout is not ready.
+1.0.2 fixes duplicate imported character rows when Forever returns a blank
+or different realm name. Live identities use GUIDs; name-only placeholders
+merge on login and are not reimported over recorded characters. Existing
+balances, timestamps and manual perk settings migrate automatically.
+1.0.3 fixes losing recorded XP at logout or during loading/combat restrictions.
+Failed reads preserve the last successful sample and its observed level;
+old-level samples are not used as the current level's percentage. Combat-end
+and leaving-world events refresh the sample. Previously recorded characters
+with lost data say "XP reading unavailable", rather than "Log in to record".
+An already-erased balance needs one fresh character login to recover.
+
+Local development sources and validation are in:
+Documents/ChatGPT/World of Warcraft/work/forever-rested-ldb
+Run: node work/forever-rested-ldb/validation/run.cjs
+
+Bundled libraries keep their original headers. LibQTip's license is in
+Libs/LibQTip-LICENSE.txt.

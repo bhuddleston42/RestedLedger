@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Rested Ledger
+## Notes: Account-wide rested XP, inn/world logout status, and estimated time until full.
+## Author: Baraius
+## Version: 1.0.4
+## IconTexture: Interface\Icons\Spell_Nature_Sleep
+## SavedVariables: ForeverRestedDB
+## OptionalDeps: Broker_Everything
+
+Libs\LibStub.lua
+Libs\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1.lua
+Libs\LibQTip-1.0.lua
+Model.lua
+Tracker.lua
+Broker.lua
