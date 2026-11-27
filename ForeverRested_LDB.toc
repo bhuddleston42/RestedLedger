@@ -3,6 +3,7 @@
 ## Notes: Account-wide rested XP, inn/world logout status, and estimated time until full.
 ## Author: Baraius
 ## Version: 1.0.4
+## X-Curse-Project-ID: 1836125
 ## IconTexture: Interface\Icons\Spell_Nature_Sleep
 ## SavedVariables: ForeverRestedDB
 ## OptionalDeps: Broker_Everything
