@@ -1,28 +1,17 @@
 # Rested Ledger
 
-Track rested XP and time until full across your WoW Forever characters.
+See rested XP across your WoW Forever characters from one compact LibDataBroker roster. Keep track of who is ready to adventure and who still needs a rest.
 
-For **World of Warcraft: Forever** (interface 16001).
+- Records actual rested XP snapshots when you play each character.
+- Shows inn/world resting status and estimates offline progress and time until full.
+- Accounts for the Well Rested talent rank and each character’s resting rate.
+- Clearly distinguishes observed values from estimates; characters need a login to be recorded.
 
-- Actual login snapshots plus clearly marked offline estimates.
-- Resting location, Well Rested talent rank and per-character resting rate.
-- Compact LibDataBroker roster with detailed tooltips.
+## Setup
 
-## Requirements
+No parent addon is required. Use a LibDataBroker display such as Bazooka to place the roster on a bar, or use `/rledger`. Each character must log in with this addon enabled before it can contribute a snapshot.
 
-No required addon dependencies.
-
-Optional integrations: Broker_Everything.
-
-A LibDataBroker display such as Bazooka is needed to show broker controls.
-
-## Controls
-
-/rledger
-
-## Installation
-
-Install through CurseForge or extract the ZIP into your Forever Interface/AddOns folder. Keep the packaged folder name `ForeverRested_LDB` unchanged; this also preserves existing saved settings. Enable the listed dependencies.
+[Source code](https://github.com/bhuddleston42/RestedLedger) · [Report an issue](https://github.com/bhuddleston42/RestedLedger/issues)
 
 ## Publishing
 
