@@ -1,3 +1,7 @@
+## 1.0.6
+
+- Fix a packaging error that prevented the embedded tooltip library from loading in the GitHub and Wago downloads.
+
 ## 1.0.5
 
 - Share read-only rested estimates with Alt Steward. Add /rr and /rrl when available.

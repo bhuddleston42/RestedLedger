@@ -34,10 +34,22 @@ jobs:
         with:
           fetch-depth: 0
       - name: Package preview
-        if: github.ref_type != 'tag'
         uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
         with:
           args: -d -p 0
+      - name: Parse the packaged Lua before publication
+        run: |
+          sudo apt-get update && sudo apt-get install -y lua5.1
+          shopt -s nullglob
+          archives=(.release/*.zip)
+          test "${#archives[@]}" -gt 0
+          for zip in "${archives[@]}"; do
+            dest=$(mktemp -d)
+            unzip -q "$zip" -d "$dest"
+            test -s "$dest/ForeverRested_LDB/Libs/LibQTip-1.0.lua"
+            find "$dest" -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+          done
+          if [[ "$GITHUB_REF_TYPE" = tag ]]; then mv .release "$RUNNER_TEMP/checked-preview"; fi
       - name: Publish tagged GitHub release
         if: github.ref_type == 'tag'
         uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0

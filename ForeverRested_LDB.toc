@@ -2,7 +2,7 @@
 ## Title: Rested Ledger
 ## Notes: Account-wide rested XP, inn/world logout status, and estimated time until full.
 ## Author: Baraius
-## Version: 1.0.5
+## Version: 1.0.6
 ## X-Curse-Project-ID: 1836125
 ## IconTexture: Interface\Icons\Spell_Nature_Sleep
 ## SavedVariables: ForeverRestedDB
