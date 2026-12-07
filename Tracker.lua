@@ -203,3 +203,20 @@ for _, event in ipairs({"PLAYER_LOGIN","PLAYER_LOGOUT","PLAYER_ENTERING_WORLD","
     pcall(frame.RegisterEvent,frame,event)
 end
 ns.Start = Start
+
+-- Read-only public snapshots for our account manager. Keep estimation in the
+-- same model as Rested Ledger; callers never receive the mutable saved record.
+ForeverRestedLedgerAPI = { major=1 }
+function ForeverRestedLedgerAPI.Rows()
+    local out={}
+    if not ready then return out end
+    for key,c in pairs(db.characters) do
+        if type(c)=="table" and type(c.guid)=="string" then
+            local r=M.Project(c,GetServerTime(),key==currentKey)
+            out[#out+1]={guid=c.guid,name=c.name,balance=M.Balance(r),known=r.known,
+                estimated=r.estimated,fullness=r.fullness,fillsIn=r.fillsIn,
+                rank=r.rank,rankKnown=r.rankKnown,at=c.observedAt,resting=c.resting}
+        end
+    end
+    return out
+end

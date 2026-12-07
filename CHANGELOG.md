@@ -1,3 +1,7 @@
+## 1.0.5
+
+- Share read-only rested estimates with Alt Steward. Add /rr and /rrl when available.
+
 ## 1.0.4
 
 - Published the standalone Rested Ledger companion for WoW Forever.
