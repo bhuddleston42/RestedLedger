@@ -2,6 +2,8 @@
 
 See rested XP across your WoW Forever characters from one compact LibDataBroker roster. Keep track of who is ready to adventure and who still needs a rest.
 
+![Rested XP and time until fully rested across characters](https://media.forgecdn.net/attachments/2315/991/rested-ledger-png.png)
+
 - Records actual rested XP snapshots when you play each character.
 - Shows inn/world resting status and estimates offline progress and time until full.
 - Accounts for the Well Rested talent rank and each character’s resting rate.
@@ -11,7 +13,7 @@ See rested XP across your WoW Forever characters from one compact LibDataBroker 
 
 No parent addon is required. Open the roster without a bar using `/rledger`. Each character must log in with this addon enabled before it can contribute a snapshot.
 
-## Put it on your bar
+## What's a broker?
 
 A broker is a small icon or live readout from an addon. Choose **Rested Ledger** to check rested XP across your characters.
 
