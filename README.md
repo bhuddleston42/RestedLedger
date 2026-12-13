@@ -2,7 +2,7 @@
 
 See rested XP across your WoW Forever characters from one compact LibDataBroker roster. Keep track of who is ready to adventure and who still needs a rest.
 
-![Rested XP and time until fully rested across characters](https://media.forgecdn.net/attachments/2315/991/rested-ledger-png.png)
+![Each character has a row showing rested XP, logout location, and time until fully rested](assets/rested-xp-by-character.png)
 
 - Records actual rested XP snapshots when you play each character.
 - Shows inn/world resting status and estimates offline progress and time until full.
