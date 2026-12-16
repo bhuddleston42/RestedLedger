@@ -9,6 +9,12 @@ See rested XP across your WoW Forever characters from one compact LibDataBroker 
 - Accounts for the Well Rested talent rank and each character’s resting rate.
 - Clearly distinguishes observed values from estimates; characters need a login to be recorded.
 
+## Named settings profiles
+
+Open **Profiles** to save display preferences. Each character starts with a separate profile. Choose a profile under **Current profile** to share future edits. **Copy from** replaces the active settings once. Use **Save as** first if you want a separate copy. Switching profiles takes effect in game.
+
+Display preferences only. Rested XP, ranks and character history stay separate.
+
 ## Setup
 
 No parent addon is required. Open the roster without a bar using `/rledger`. Each character must log in with this addon enabled before it can contribute a snapshot.

@@ -2,10 +2,10 @@
 ## Title: Rested Ledger
 ## Notes: Account-wide rested XP, inn/world logout status, and estimated time until full.
 ## Author: Baraius
-## Version: 1.0.6
+## Version: 1.1.0
 ## X-Curse-Project-ID: 1836125
 ## IconTexture: Interface\Icons\Spell_Nature_Sleep
-## SavedVariables: ForeverRestedDB
+## SavedVariables: ForeverRestedDB, ForeverRested_LDBProfilesDB
 ## OptionalDeps: Broker_Everything
 
 Libs\LibStub.lua
@@ -15,3 +15,6 @@ Libs\LibQTip-1.0.lua
 Model.lua
 Tracker.lua
 Broker.lua
+Libs\StewardProfiles.lua
+Libs\StewardSettings.lua
+Profiles.lua

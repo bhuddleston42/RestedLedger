@@ -1,3 +1,7 @@
+## 1.1.0
+
+- Save named profiles for display preferences. Share future changes or copy settings once.
+
 ## 1.0.6
 
 - Fix a packaging error that prevented the embedded tooltip library from loading in the GitHub and Wago downloads.
