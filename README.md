@@ -27,6 +27,10 @@ A broker is a small icon or live readout from an addon. Choose **Rested Ledger**
 - **Daylight** — Pick the broker for a **Data Texts** slot in the Info Panel.
 - **Standalone bars** — Try [Broker Steward](https://github.com/bhuddleston42/BrokerWarden), Titan Panel or Bazooka. One display is enough.
 
+## UI support
+
+The **Profiles** window automatically matches **Daylight**, **Ellesmere UI** or **ForeverForge UI**. With the standard **Blizzard UI**, it uses Blizzard controls. Your broker bar controls how the rested XP readout looks.
+
 [Source code](https://github.com/bhuddleston42/RestedLedger) · [Report an issue](https://github.com/bhuddleston42/RestedLedger/issues)
 
 ## Publishing
